@@ -23,6 +23,7 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        binding_2347.txtSinhVien.text = "Phan Manh Tung - 2415053122347 - 4HLE-UB9B-238U\n"
         binding_2347.btnKiemTra.setOnClickListener {
             kiemTra_2347()
         }
