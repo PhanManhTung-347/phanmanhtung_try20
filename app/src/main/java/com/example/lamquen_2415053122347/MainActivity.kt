@@ -29,6 +29,8 @@ class MainActivity : AppCompatActivity() {
         binding_2347.btnXoa.setOnClickListener {
             xoa_2347()
         }
+        binding_2347.btnGhiNhan.setOnClickListener { ghiNhan_2347() }
+        hienThiPhien_2347()
     }
     fun kiemTra_2347(){
         val ten = binding_2347.edtTen.text.toString().trim()
@@ -59,5 +61,26 @@ class MainActivity : AppCompatActivity() {
         luotCuoi_2347 = null
         binding_2347.txtKetQua.text = ""
         binding_2347.txtMaLuot.text = ""
+    }
+    fun kiemTra_2347(){
+        xuLyLuot_2347(congDon = false)
+    }
+    fun ghiNhan_2347(){
+        xuLyLuot_2347(congDon = true)
+    }
+    private  fun xuLyLuot_2347(congDon: Boolean){
+        val ten = binding_2347.edtTen.text.toString().trim()
+        val soLuong = binding_2347.edtSoLuong.text.toString().toIntOrNull()
+        val tenHopLe = ten.length in 2..40
+        binding_2347.edtTen.error = if (tenHopLe) "" else "Ten phai chua 2 den 40 ky tu"
+        binding_2347.edtTen.error = when{
+            soLuong == null || soLuong !in 1..9 -> "Nhap so nguyen tu 1 - 9"
+            congDon && soLuong > 9 -phienNhan_2347.daNhan_2347 ->
+        }
+        if (!tenHopLe || !luongHopLe|| soLuong <=0)
+        {
+            xoaKetQua_2347()
+            return
+        }
     }
 }
