@@ -10,6 +10,8 @@ import com.example.lamquen_2415053122347.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding_2347: ActivityMainBinding
+    private var luotCuoi_2347: LuotNhan? = null
+    private var soThuTu_2347 =  0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -20,5 +22,41 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        binding_2347.btnKiemTra.setOnClickListener {
+            kiemTra_2347()
+        }
+        binding_2347.btnXoa.setOnClickListener {
+            xoa_2347()
+        }
+    }
+    fun kiemTra_2347(){
+        val ten = binding_2347.edtTen.text.toString().trim()
+        val soLuong = binding_2347.edtSoLuong.text.toString().toIntOrNull()
+        val tenHopLe = ten.length in 2..40
+        val luongHopLe = soLuong != null && soLuong in 1..9
+        binding_2347.edtTen.error = if (tenHopLe) "" else "Ten phai chua 2 den 40 ky tu"
+        binding_2347.edtTen.error = if (luongHopLe) null else "SO luong [phai tu 1 den 9"
+        if (!tenHopLe || !luongHopLe|| soLuong <=0)
+        {
+            xoaKetQua_2347()
+            return
+        }
+        soThuTu_2347++
+        luotCuoi_2347 = LuotNhan(maLuot_2347 = QuyTacPhieu_2347.taoMaPhieu_2347(soThuTu_2347), hoTen_2347 = tenHopLe, soLuong_2347 = luongHopLe)
+        val luot = luotCuoi_2347?: return
+        binding_2347.txtMaLuot.text = luot.maLuot_2347
+        binding_2347.txtKetQua.text = "Xin chao ${luot.hoTen_2347}, so luong ${luot.soLuong_2347}"
+    }
+    fun xoa_2347(){
+        binding_2347.edtTen.text.clear()
+        binding_2347.edtSoLuong.text.clear()
+        binding_2347.edtTen.error= null
+        binding_2347.edtSoLuong.error = null
+        xoaKetQua_2347()
+    }
+    fun xoaKetQua_2347(){
+        luotCuoi_2347 = null
+        binding_2347.txtKetQua.text = ""
+        binding_2347.txtMaLuot.text = ""
     }
 }
