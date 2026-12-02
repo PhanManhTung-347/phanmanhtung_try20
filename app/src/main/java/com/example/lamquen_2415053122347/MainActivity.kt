@@ -12,6 +12,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding_2347: ActivityMainBinding
     private var luotCuoi_2347: LuotNhan? = null
     private var soThuTu_2347 =  0
+    private var phienNhan_2347 = PhienNhan()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -42,7 +43,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
         soThuTu_2347++
-        luotCuoi_2347 = LuotNhan(maLuot_2347 = QuyTacPhieu_2347.taoMaPhieu_2347(soThuTu_2347), hoTen_2347 = tenHopLe, soLuong_2347 = luongHopLe)
+        luotCuoi_2347 = LuotNhan(maLuot_2347 = QuyTacPhieu_2347.taoMaPhieu_2347(soThuTu_2347), hoTen_2347 = ten, soLuong_2347 = soLuong)
         val luot = luotCuoi_2347?: return
         binding_2347.txtMaLuot.text = luot.maLuot_2347
         binding_2347.txtKetQua.text = "Xin chao ${luot.hoTen_2347}, so luong ${luot.soLuong_2347}"
